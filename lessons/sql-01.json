@@ -1,0 +1,150 @@
+[
+ {
+  "id": "sql01",
+  "track": "sql",
+  "title": "SELECT",
+  "xp": 10,
+  "learn": "SQL asks a database questions. A **table** is like a spreadsheet: rows and columns. `SELECT columns FROM table` returns those columns for every row. `*` means all columns.",
+  "tables": "`games(id, title, genre, year, price)` and `scores(id, player, game_id, points)`. `scores.game_id` matches `games.id`.",
+  "setup": "CREATE TABLE games(id INTEGER PRIMARY KEY, title TEXT, genre TEXT, year INTEGER, price REAL);\nINSERT INTO games VALUES (1,'Space Blaster','shooter',1981,4.99),(2,'Dungeon Quest','rpg',1986,9.99),(3,'Pixel Kart','racing',1992,7.50),(4,'Star Hunter','shooter',1990,5.99),(5,'Dragon Tale','rpg',1994,12.00),(6,'Turbo Road','racing',1988,3.50);\nCREATE TABLE scores(id INTEGER PRIMARY KEY, player TEXT, game_id INTEGER, points INTEGER);\nINSERT INTO scores VALUES (1,'ANT',1,5200),(2,'ZOE',1,6100),(3,'ANT',2,800),(4,'MAX',3,3300),(5,'ZOE',4,4100),(6,'ANT',4,2900),(7,'MAX',1,4700);",
+  "answer": "SELECT title, year\nFROM games;",
+  "why": [
+   "Choose which columns you want, separated by commas.",
+   "Name the table to read. The `;` ends the statement."
+  ],
+  "blanks": [
+   "SELECT",
+   "FROM"
+  ],
+  "soloTask": "Show the `player` and `points` columns from the `scores` table.",
+  "soloAnswer": "SELECT player, points FROM scores;",
+  "hints": [
+   "The shape is `SELECT ... FROM ...;`",
+   "`SELECT player, points FROM scores;`"
+  ],
+  "mustUse": [
+   "SELECT",
+   "FROM"
+  ]
+ },
+ {
+  "id": "sql02",
+  "track": "sql",
+  "title": "WHERE",
+  "xp": 20,
+  "learn": "`WHERE` filters rows, keeping only rows where the condition is true. Text values go in **single quotes**. You can combine conditions with `AND` / `OR`, just like Python.",
+  "tables": "`games(id, title, genre, year, price)` and `scores(id, player, game_id, points)`. `scores.game_id` matches `games.id`.",
+  "setup": "CREATE TABLE games(id INTEGER PRIMARY KEY, title TEXT, genre TEXT, year INTEGER, price REAL);\nINSERT INTO games VALUES (1,'Space Blaster','shooter',1981,4.99),(2,'Dungeon Quest','rpg',1986,9.99),(3,'Pixel Kart','racing',1992,7.50),(4,'Star Hunter','shooter',1990,5.99),(5,'Dragon Tale','rpg',1994,12.00),(6,'Turbo Road','racing',1988,3.50);\nCREATE TABLE scores(id INTEGER PRIMARY KEY, player TEXT, game_id INTEGER, points INTEGER);\nINSERT INTO scores VALUES (1,'ANT',1,5200),(2,'ZOE',1,6100),(3,'ANT',2,800),(4,'MAX',3,3300),(5,'ZOE',4,4100),(6,'ANT',4,2900),(7,'MAX',1,4700);",
+  "answer": "SELECT title, price\nFROM games\nWHERE genre = 'shooter' AND price < 6;",
+  "why": [
+   "Columns to show.",
+   "Table to read.",
+   "Keep only shooters that also cost under 6. In SQL one `=` means *equals*."
+  ],
+  "blanks": [
+   "WHERE",
+   "'shooter'",
+   "AND"
+  ],
+  "soloTask": "Show the `title` and `year` of games released **before 1990** that are `'racing'` games.",
+  "soloAnswer": "SELECT title, year FROM games WHERE year < 1990 AND genre = 'racing';",
+  "hints": [
+   "You need two conditions joined with AND.",
+   "`WHERE year < 1990 AND genre = 'racing'`"
+  ],
+  "mustUse": [
+   "WHERE"
+  ]
+ },
+ {
+  "id": "sql03",
+  "track": "sql",
+  "title": "ORDER BY & LIMIT",
+  "xp": 20,
+  "learn": "`ORDER BY column` sorts results (smallest first). Add `DESC` for biggest first. `LIMIT n` keeps only the first n rows, which is perfect for top-3 leaderboards. Order matters: WHERE comes before ORDER BY, which comes before LIMIT.",
+  "tables": "`games(id, title, genre, year, price)` and `scores(id, player, game_id, points)`. `scores.game_id` matches `games.id`.",
+  "setup": "CREATE TABLE games(id INTEGER PRIMARY KEY, title TEXT, genre TEXT, year INTEGER, price REAL);\nINSERT INTO games VALUES (1,'Space Blaster','shooter',1981,4.99),(2,'Dungeon Quest','rpg',1986,9.99),(3,'Pixel Kart','racing',1992,7.50),(4,'Star Hunter','shooter',1990,5.99),(5,'Dragon Tale','rpg',1994,12.00),(6,'Turbo Road','racing',1988,3.50);\nCREATE TABLE scores(id INTEGER PRIMARY KEY, player TEXT, game_id INTEGER, points INTEGER);\nINSERT INTO scores VALUES (1,'ANT',1,5200),(2,'ZOE',1,6100),(3,'ANT',2,800),(4,'MAX',3,3300),(5,'ZOE',4,4100),(6,'ANT',4,2900),(7,'MAX',1,4700);",
+  "answer": "SELECT player, points\nFROM scores\nORDER BY points DESC\nLIMIT 3;",
+  "why": [
+   "Columns to show.",
+   "Table.",
+   "Sort by points, highest first.",
+   "Keep only the top 3 rows."
+  ],
+  "blanks": [
+   "ORDER BY",
+   "DESC",
+   "LIMIT"
+  ],
+  "soloTask": "Show the `title` and `price` of the **2 cheapest** games.",
+  "soloAnswer": "SELECT title, price FROM games ORDER BY price LIMIT 2;",
+  "hints": [
+   "Cheapest first means normal order (no DESC).",
+   "`ORDER BY price LIMIT 2`"
+  ],
+  "mustUse": [
+   "ORDER BY",
+   "LIMIT"
+  ]
+ },
+ {
+  "id": "sql04",
+  "track": "sql",
+  "title": "COUNT, SUM, GROUP BY",
+  "xp": 20,
+  "learn": "**Aggregate** functions squash many rows into one number: `COUNT(*)`, `SUM(col)`, `AVG(col)`, `MAX(col)`. `GROUP BY col` does it once per group. `AS` gives a column a nicer name.",
+  "tables": "`games(id, title, genre, year, price)` and `scores(id, player, game_id, points)`. `scores.game_id` matches `games.id`.",
+  "setup": "CREATE TABLE games(id INTEGER PRIMARY KEY, title TEXT, genre TEXT, year INTEGER, price REAL);\nINSERT INTO games VALUES (1,'Space Blaster','shooter',1981,4.99),(2,'Dungeon Quest','rpg',1986,9.99),(3,'Pixel Kart','racing',1992,7.50),(4,'Star Hunter','shooter',1990,5.99),(5,'Dragon Tale','rpg',1994,12.00),(6,'Turbo Road','racing',1988,3.50);\nCREATE TABLE scores(id INTEGER PRIMARY KEY, player TEXT, game_id INTEGER, points INTEGER);\nINSERT INTO scores VALUES (1,'ANT',1,5200),(2,'ZOE',1,6100),(3,'ANT',2,800),(4,'MAX',3,3300),(5,'ZOE',4,4100),(6,'ANT',4,2900),(7,'MAX',1,4700);",
+  "answer": "SELECT genre, COUNT(*) AS how_many\nFROM games\nGROUP BY genre\nORDER BY genre;",
+  "why": [
+   "For each genre, count its rows and call that column `how_many`.",
+   "Table.",
+   "Make one group per genre value.",
+   "Sort alphabetically so the result is predictable."
+  ],
+  "blanks": [
+   "COUNT(*)",
+   "GROUP BY"
+  ],
+  "soloTask": "Show each `player` and their **total** points (call it `total`), sorted by total, highest first.",
+  "soloAnswer": "SELECT player, SUM(points) AS total FROM scores GROUP BY player ORDER BY total DESC;",
+  "hints": [
+   "Use `SUM(points)` and `GROUP BY player`.",
+   "`SELECT player, SUM(points) AS total FROM scores GROUP BY player ORDER BY total DESC;`"
+  ],
+  "mustUse": [
+   "SUM",
+   "GROUP BY"
+  ]
+ },
+ {
+  "id": "sql05",
+  "track": "sql",
+  "title": "JOIN",
+  "xp": 30,
+  "learn": "`JOIN` connects two tables using matching columns. Here `scores.game_id` matches `games.id`. Write `table.column` to say which table a column comes from.",
+  "tables": "`games(id, title, genre, year, price)` and `scores(id, player, game_id, points)`. `scores.game_id` matches `games.id`.",
+  "setup": "CREATE TABLE games(id INTEGER PRIMARY KEY, title TEXT, genre TEXT, year INTEGER, price REAL);\nINSERT INTO games VALUES (1,'Space Blaster','shooter',1981,4.99),(2,'Dungeon Quest','rpg',1986,9.99),(3,'Pixel Kart','racing',1992,7.50),(4,'Star Hunter','shooter',1990,5.99),(5,'Dragon Tale','rpg',1994,12.00),(6,'Turbo Road','racing',1988,3.50);\nCREATE TABLE scores(id INTEGER PRIMARY KEY, player TEXT, game_id INTEGER, points INTEGER);\nINSERT INTO scores VALUES (1,'ANT',1,5200),(2,'ZOE',1,6100),(3,'ANT',2,800),(4,'MAX',3,3300),(5,'ZOE',4,4100),(6,'ANT',4,2900),(7,'MAX',1,4700);",
+  "answer": "SELECT scores.player, games.title, scores.points\nFROM scores\nJOIN games ON scores.game_id = games.id\nWHERE scores.player = 'ZOE';",
+  "why": [
+   "Pick columns from BOTH tables, using `table.column`.",
+   "Start from scores.",
+   "Glue each score to the game whose id matches its game_id.",
+   "Only ZOE's rows."
+  ],
+  "blanks": [
+   "JOIN",
+   "ON",
+   "games.id"
+  ],
+  "soloTask": "Show `games.title` and `scores.points` for every score above `4000`, highest points first.",
+  "soloAnswer": "SELECT games.title, scores.points FROM scores JOIN games ON scores.game_id = games.id WHERE scores.points > 4000 ORDER BY scores.points DESC;",
+  "hints": [
+   "JOIN the tables ON `scores.game_id = games.id`, then WHERE, then ORDER BY.",
+   "Order of clauses: SELECT, FROM, JOIN ... ON, WHERE, ORDER BY."
+  ],
+  "mustUse": [
+   "JOIN"
+  ]
+ }
+]

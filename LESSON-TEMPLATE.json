@@ -1,0 +1,16 @@
+[
+ {
+  "id": "py17",
+  "track": "python",
+  "title": "SHORT CAPS TITLE",
+  "xp": 20,
+  "learn": "2 to 4 plain sentences. One concept only. Wrap code words in `backticks`. **Bold** for new terms.",
+  "answer": "line one of the finished code\nline two",
+  "why": ["explanation of line one", "explanation of line two (ONE entry per line of answer, blank lines too)"],
+  "blanks": ["exact text from answer to hide in step 2", "another piece"],
+  "soloTask": "A NEW but similar task for step 3. Say exactly what output is expected.",
+  "soloAnswer": "reference solution for soloTask (hidden; used to check his output)",
+  "hints": ["small nudge", "bigger hint, can include the expected output"],
+  "mustUse": ["keywords his solo code must contain, e.g. for"]
+ }
+]

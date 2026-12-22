@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RETRO CODER</title>
+<meta name="theme-color" content="#0b0b1e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="crt"></div>
+
+<header id="hud">
+  <button id="homeBtn" class="logo" title="Map">RETRO&nbsp;CODER</button>
+  <div class="hud-right">
+    <span id="lvl">LV 1</span>
+    <div class="xpbar"><div id="xpfill"></div></div>
+    <span id="xp">0 XP</span>
+    <button id="soundBtn" class="icon" title="Sound on/off">♪</button>
+    <button id="setBtn" class="icon" title="Settings">⚙</button>
+  </div>
+</header>
+
+<main id="map" class="screen">
+  <div class="title-card">
+    <h1>RETRO CODER</h1>
+    <p class="blink">PRESS START</p>
+    <button id="continueBtn" class="big">▶ CONTINUE</button>
+    <p class="sub" id="nextInfo"></p>
+  </div>
+  <div id="tracks"></div>
+</main>
+
+<main id="stage" class="screen hidden">
+  <div class="stage-head">
+    <button id="backBtn" class="small">◀ MAP</button>
+    <h2 id="stTitle"></h2>
+  </div>
+  <div class="phases">
+    <button data-phase="0" class="phase">1 WATCH</button>
+    <button data-phase="1" class="phase">2 FILL</button>
+    <button data-phase="2" class="phase">3 SOLO</button>
+  </div>
+  <section class="panel" id="learnBox"></section>
+  <section class="panel task" id="taskBox"></section>
+  <div class="editor-wrap">
+    <div class="ed-label" id="edLabel">CODE</div>
+    <textarea id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+    <div class="symbar" id="symbar"></div>
+  </div>
+  <div class="controls">
+    <button id="runBtn" class="go">▶ RUN</button>
+    <button id="checkBtn" class="go">✔ CHECK</button>
+    <button id="hintBtn">? HINT</button>
+    <button id="askBtn">💬 ASK</button>
+    <button id="resetBtn" class="small">↺ RESET</button>
+  </div>
+  <section class="panel out" id="outBox"><div class="ed-label">OUTPUT</div><pre id="output"></pre></section>
+  <section class="panel" id="hintBox" hidden></section>
+  <section class="panel why" id="whyBox"></section>
+  <div class="nav-row">
+    <button id="nextPhaseBtn" class="big hidden">NEXT ▶</button>
+  </div>
+</main>
+
+<div id="modal" class="modal hidden"><div class="modal-card" id="modalCard"></div></div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

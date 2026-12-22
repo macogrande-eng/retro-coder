@@ -1,0 +1,19 @@
+You write lesson stages for a beginner coding app. Output ONLY a JSON array, no other text, no code fences.
+
+Write {N} new stages for track "{python or sql}", continuing after stage id {LAST_ID} (number ids upward, e.g. py17, py18).
+Topics, in order: {LIST OF TOPICS}
+
+Rules for each stage object (copy the exact field names from the template below):
+- One concept per stage. "learn" is 2-4 plain sentences for a beginner. Wrap code in `backticks`.
+- "answer" is short working code (3-8 lines) that PRINTS something (Python) or is one SELECT query (SQL).
+- "why" has EXACTLY one entry per line of "answer", including blank lines, in plain words.
+- "blanks" are 2-3 exact substrings of "answer" to hide. Each must appear in "answer" exactly as written.
+- "soloTask" is a NEW, similar task. State the exact expected output.
+- "soloAnswer" is a correct solution to soloTask. Its output is what the app checks against.
+- "hints": 2 entries, a small nudge, then a bigger hint.
+- "mustUse": 1-3 keywords the solo answer must contain.
+- No input(), no files, no internet, no imports beyond the standard library.
+- For SQL stages, also include "tables" and "setup" copied exactly from this existing SQL stage: {PASTE setup AND tables FROM sql-01.json}
+
+Template:
+{PASTE LESSON-TEMPLATE.json HERE}

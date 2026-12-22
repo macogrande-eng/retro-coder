@@ -1,0 +1,482 @@
+[
+ {
+  "id": "py01",
+  "track": "python",
+  "title": "HELLO, WORLD",
+  "xp": 10,
+  "learn": "`print()` shows something on the screen. Whatever goes inside the brackets is printed. Text must be inside quotes, so Python knows it is text and not a command.",
+  "answer": "print(\"Hello, world!\")\nprint(\"I am learning Python\")",
+  "why": [
+   "`print` is a built-in command. The brackets hold what to show. The quotes mark `Hello, world!` as text (called a **string**).",
+   "Each `print` puts its text on a new line. Python runs lines top to bottom, one at a time."
+  ],
+  "blanks": [
+   "print",
+   "\"I am learning Python\""
+  ],
+  "soloTask": "Print three lines: `Player 1`, then `Ready`, then `GO!`",
+  "soloAnswer": "print(\"Player 1\")\nprint(\"Ready\")\nprint(\"GO!\")",
+  "hints": [
+   "You need one `print(...)` per line of output.",
+   "Text needs quotes: `print(\"Ready\")`. Watch capital letters and the `!`."
+  ],
+  "mustUse": [
+   "print"
+  ]
+ },
+ {
+  "id": "py02",
+  "track": "python",
+  "title": "VARIABLES",
+  "xp": 20,
+  "learn": "A **variable** is a named box that holds a value. `name = value` puts the value in the box. The `=` means *store*, not *equals*. Later you use the name to get the value back.",
+  "answer": "player = \"Mario\"\nlives = 3\nprint(player)\nprint(lives)",
+  "why": [
+   "Create a box called `player` and store the text `\"Mario\"` in it.",
+   "Create a box called `lives` holding the number `3`. Numbers have no quotes.",
+   "Print what is inside `player`. No quotes, because we want the box, not the word *player*.",
+   "Print what is inside `lives`, which shows `3`."
+  ],
+  "blanks": [
+   "player",
+   "lives = 3",
+   "print(player)"
+  ],
+  "soloTask": "Make a variable `score` holding `250` and a variable `game` holding `\"Pac\"`. Print `game` first, then `score`.",
+  "soloAnswer": "score = 250\ngame = \"Pac\"\nprint(game)\nprint(score)",
+  "hints": [
+   "Two lines of `name = value`, then two prints.",
+   "`print(game)` with no quotes prints the value inside the box."
+  ],
+  "mustUse": [
+   "score",
+   "game",
+   "print(game)"
+  ]
+ },
+ {
+  "id": "py03",
+  "track": "python",
+  "title": "NUMBERS & MATH",
+  "xp": 20,
+  "learn": "Python is a calculator. `+ - * /` work as normal. `//` divides and drops the remainder, `%` gives only the remainder, `**` is power. You can store the result in a variable.",
+  "answer": "coins = 17\ncost = 5\nprint(coins - cost)\nprint(coins // cost)\nprint(coins % cost)",
+  "why": [
+   "Store 17 in `coins`.",
+   "Store 5 in `cost`.",
+   "`17 - 5` is worked out first, then printed: `12`.",
+   "`//` is whole-number division: 5 fits into 17 three times, so `3`.",
+   "`%` (modulo) is what is left over: 17 - 15 = `2`. Handy for *is it even?* checks."
+  ],
+  "blanks": [
+   "-",
+   "//",
+   "%"
+  ],
+  "soloTask": "A level has `45` seconds. Each round is `7` seconds. Print how many full rounds fit, then how many seconds are left over. Use variables.",
+  "soloAnswer": "seconds = 45\nround_len = 7\nprint(seconds // round_len)\nprint(seconds % round_len)",
+  "hints": [
+   "You want *how many whole times* and *what is left*.",
+   "Use `//` for the first print and `%` for the second. Expected output: 6 then 3."
+  ],
+  "mustUse": [
+   "//",
+   "%"
+  ]
+ },
+ {
+  "id": "py04",
+  "track": "python",
+  "title": "F-STRINGS",
+  "xp": 20,
+  "learn": "An **f-string** mixes text and variables. Put `f` before the quotes, then put variable names inside `{ }`. Python swaps each `{name}` for its value.",
+  "answer": "hero = \"Link\"\nhearts = 5\nprint(f\"{hero} has {hearts} hearts\")",
+  "why": [
+   "Text value stored in `hero`.",
+   "Number stored in `hearts`.",
+   "The `f` turns on fill-in mode. `{hero}` becomes Link and `{hearts}` becomes 5, giving `Link has 5 hearts`."
+  ],
+  "blanks": [
+   "f\"",
+   "{hero}",
+   "{hearts}"
+  ],
+  "soloTask": "Store `\"Sam\"` in `name` and `12` in `level`. Use one f-string to print exactly: `Sam reached level 12!`",
+  "soloAnswer": "name = \"Sam\"\nlevel = 12\nprint(f\"{name} reached level {level}!\")",
+  "hints": [
+   "Start with `print(f\"` and put the names in curly brackets.",
+   "`print(f\"{name} reached level {level}!\")`: spaces and the `!` must match."
+  ],
+  "mustUse": [
+   "f\"",
+   "{"
+  ]
+ },
+ {
+  "id": "py05",
+  "track": "python",
+  "title": "IF / ELSE",
+  "xp": 20,
+  "learn": "`if` runs code only when a condition is True. `else` runs when it is False. The line ends with a colon `:` and the code inside is **indented** 4 spaces. Indentation is how Python knows what belongs to the `if`.",
+  "answer": "lives = 0\nif lives > 0:\n    print(\"Keep playing\")\nelse:\n    print(\"GAME OVER\")",
+  "why": [
+   "Store 0 in `lives`.",
+   "Ask a question: is `lives` greater than 0? It is not, so this branch is skipped. Note the colon.",
+   "Indented 4 spaces, so it only runs when the `if` is True.",
+   "`else:` catches every case where the `if` was False.",
+   "Runs here, printing `GAME OVER`."
+  ],
+  "blanks": [
+   "if",
+   "else:",
+   "    print(\"GAME OVER\")"
+  ],
+  "soloTask": "Store `80` in `score`. If `score` is `50` or more, print `PASS`, otherwise print `TRY AGAIN`.",
+  "soloAnswer": "score = 80\nif score >= 50:\n    print(\"PASS\")\nelse:\n    print(\"TRY AGAIN\")",
+  "hints": [
+   "*50 or more* is written `>=`.",
+   "`if score >= 50:` then an indented print, then `else:` with its own indented print."
+  ],
+  "mustUse": [
+   "if",
+   "else"
+  ]
+ },
+ {
+  "id": "py06",
+  "track": "python",
+  "title": "ELIF, AND, OR",
+  "xp": 20,
+  "learn": "`elif` (else if) checks another condition when the one above failed. `and` needs both sides True. `or` needs at least one. Comparisons: `==` equal, `!=` not equal, `<`, `>`, `<=`, `>=`.",
+  "answer": "score = 72\nhas_key = True\nif score >= 90:\n    print(\"Gold\")\nelif score >= 70 and has_key:\n    print(\"Silver\")\nelse:\n    print(\"Bronze\")",
+  "why": [
+   "Store 72.",
+   "`True` and `False` are **booleans**, yes/no values. No quotes.",
+   "First check: 72 >= 90 is False...",
+   "...so this line is skipped.",
+   "Second check: 72 >= 70 is True AND has_key is True, so both are True.",
+   "Prints `Silver`. Python stops checking after the first True branch.",
+   "Skipped, because a branch already ran.",
+   "Not reached."
+  ],
+  "blanks": [
+   "elif",
+   "and",
+   "else:"
+  ],
+  "soloTask": "Store `\"Tue\"` in `day` and `False` in `raining`. If day is `\"Sat\"` or `\"Sun\"`, print `Weekend`. Elif `raining` is `False`, print `Go outside`. Else print `Stay in`.",
+  "soloAnswer": "day = \"Tue\"\nraining = False\nif day == \"Sat\" or day == \"Sun\":\n    print(\"Weekend\")\nelif raining == False:\n    print(\"Go outside\")\nelse:\n    print(\"Stay in\")",
+  "hints": [
+   "Compare with `==`, not `=`. Each side of `or` needs its own full comparison.",
+   "`if day == \"Sat\" or day == \"Sun\":` and then `elif raining == False:`. Expected output: Go outside."
+  ],
+  "mustUse": [
+   "elif",
+   "or"
+  ]
+ },
+ {
+  "id": "py07",
+  "track": "python",
+  "title": "LISTS",
+  "xp": 20,
+  "learn": "A **list** holds many values in order, inside `[ ]`, separated by commas. Positions (called **indexes**) start at **0**. `len()` counts items, and `.append()` adds one to the end.",
+  "answer": "items = [\"sword\", \"shield\", \"potion\"]\nprint(items[0])\nitems.append(\"map\")\nprint(len(items))\nprint(items[-1])",
+  "why": [
+   "A list of 3 strings stored in `items`.",
+   "Index 0 is the FIRST item: `sword`.",
+   "`.append` adds `map` to the end. The list now has 4 items.",
+   "`len` counts the items: `4`.",
+   "Index `-1` means *last item*: `map`."
+  ],
+  "blanks": [
+   "[0]",
+   "append",
+   "len"
+  ],
+  "soloTask": "Make a list `scores` with `10`, `40`, `25`. Append `90`. Print the second item, then the number of items, then the last item.",
+  "soloAnswer": "scores = [10, 40, 25]\nscores.append(90)\nprint(scores[1])\nprint(len(scores))\nprint(scores[-1])",
+  "hints": [
+   "The second item is index `1` because counting starts at 0.",
+   "Expected output: 40, then 4, then 90."
+  ],
+  "mustUse": [
+   "append",
+   "len(",
+   "[1]"
+  ]
+ },
+ {
+  "id": "py08",
+  "track": "python",
+  "title": "FOR LOOPS",
+  "xp": 20,
+  "learn": "A `for` loop repeats code once for each item. `for x in list:` puts each item into `x` in turn. `range(n)` gives the numbers 0 up to n-1, which is useful for *do this n times*.",
+  "answer": "enemies = [\"Goomba\", \"Koopa\", \"Boo\"]\nfor e in enemies:\n    print(f\"Defeated {e}\")\nfor i in range(3):\n    print(i)",
+  "why": [
+   "A list of 3 names.",
+   "Loop: `e` becomes Goomba, then Koopa, then Boo.",
+   "Indented, so it runs once per item, printing 3 lines.",
+   "`range(3)` gives 0, 1, 2. It stops BEFORE 3.",
+   "Prints 0, 1, 2 on separate lines."
+  ],
+  "blanks": [
+   "for",
+   "in",
+   "range"
+  ],
+  "soloTask": "Make a list `foods = [\"apple\", \"pizza\", \"rice\"]`. Use a for loop to print `I like apple`, `I like pizza`, `I like rice`.",
+  "soloAnswer": "foods = [\"apple\", \"pizza\", \"rice\"]\nfor food in foods:\n    print(f\"I like {food}\")",
+  "hints": [
+   "`for food in foods:` then an indented print.",
+   "Inside the loop: `print(f\"I like {food}\")`."
+  ],
+  "mustUse": [
+   "for",
+   "in"
+  ]
+ },
+ {
+  "id": "py09",
+  "track": "python",
+  "title": "TOTALS IN LOOPS",
+  "xp": 20,
+  "learn": "A very common pattern: start a variable at 0 **before** the loop, then add to it **inside** the loop. `total += x` is short for `total = total + x`.",
+  "answer": "prices = [3, 5, 2]\ntotal = 0\nfor p in prices:\n    total += p\nprint(total)",
+  "why": [
+   "Three prices.",
+   "The running total starts at 0, outside the loop so it is not reset each time.",
+   "Loop over each price.",
+   "Add this price: 0+3=3, 3+5=8, 8+2=10.",
+   "Not indented, so it prints once after the loop finishes: `10`."
+  ],
+  "blanks": [
+   "total = 0",
+   "+=",
+   "print(total)"
+  ],
+  "soloTask": "Given `nums = [4, 7, 1, 8]`, count how many numbers are bigger than 3 using a loop and an `if`. Print the count.",
+  "soloAnswer": "nums = [4, 7, 1, 8]\ncount = 0\nfor n in nums:\n    if n > 3:\n        count += 1\nprint(count)",
+  "hints": [
+   "Start `count = 0`. Inside the loop, only add 1 when the number is > 3.",
+   "The `if` goes inside the `for` (8 spaces for its body). Expected: 3."
+  ],
+  "mustUse": [
+   "for",
+   "if",
+   "+="
+  ]
+ },
+ {
+  "id": "py10",
+  "track": "python",
+  "title": "WHILE LOOPS",
+  "xp": 20,
+  "learn": "`while condition:` keeps repeating as long as the condition is True. Something inside must change, so the condition eventually becomes False, or the loop never ends. The app stops runaway loops after 8 seconds.",
+  "answer": "fuel = 3\nwhile fuel > 0:\n    print(f\"Fuel: {fuel}\")\n    fuel -= 1\nprint(\"Out of fuel\")",
+  "why": [
+   "Start with 3.",
+   "Check: is fuel > 0? If yes, run the indented block, then check again.",
+   "Shows the current fuel.",
+   "Subtract 1. Without this line the loop would run forever!",
+   "Runs once fuel hits 0 and the condition is False."
+  ],
+  "blanks": [
+   "while",
+   "fuel -= 1"
+  ],
+  "soloTask": "Start `n = 1`. Use a while loop to print `1, 2, 4, 8, 16` (each on its own line), doubling n each time. Stop before n goes over 20.",
+  "soloAnswer": "n = 1\nwhile n <= 20:\n    print(n)\n    n *= 2",
+  "hints": [
+   "Condition: `while n <= 20:`.",
+   "Inside: print n, then `n *= 2` (or `n = n * 2`)."
+  ],
+  "mustUse": [
+   "while"
+  ]
+ },
+ {
+  "id": "py11",
+  "track": "python",
+  "title": "FUNCTIONS",
+  "xp": 20,
+  "learn": "A **function** is a named, reusable block of code. `def name(parameter):` creates it, and nothing runs yet. Calling `name(value)` runs it, with the parameter holding that value.",
+  "answer": "def greet(name):\n    print(f\"Welcome, {name}!\")\n\ngreet(\"Ana\")\ngreet(\"Ben\")",
+  "why": [
+   "`def` defines a function called `greet` with one input slot called `name`. Nothing is printed yet.",
+   "The body, indented. Uses whatever value `name` holds.",
+   "A blank line, just for readability.",
+   "Call it: `name` becomes `\"Ana\"`, and the body runs.",
+   "Reuse it with a different value: no copy-pasting."
+  ],
+  "blanks": [
+   "def",
+   "greet(\"Ben\")"
+  ],
+  "soloTask": "Write a function `shout(word)` that prints the word in capitals followed by `!` (hint: `word.upper()`). Call it with `\"hey\"` and then `\"go\"`.",
+  "soloAnswer": "def shout(word):\n    print(word.upper() + \"!\")\n\nshout(\"hey\")\nshout(\"go\")",
+  "hints": [
+   "`def shout(word):` then an indented print.",
+   "`word.upper()` gives HEY. Add `+ \"!\"`. Expected: HEY! then GO!"
+  ],
+  "mustUse": [
+   "def",
+   "shout("
+  ]
+ },
+ {
+  "id": "py12",
+  "track": "python",
+  "title": "RETURN VALUES",
+  "xp": 20,
+  "learn": "`print` only shows a value. `return` **hands it back** to the code that called the function, so you can store or reuse it. A function stops as soon as it hits `return`.",
+  "answer": "def area(w, h):\n    return w * h\n\nroom = area(4, 5)\nprint(room)\nprint(area(2, 3) + room)",
+  "why": [
+   "Two parameters, `w` and `h`.",
+   "Works out `w * h` and sends the result back to the caller.",
+   "Blank line.",
+   "`area(4, 5)` becomes 20, which is stored in `room`.",
+   "Prints `20`.",
+   "`area(2, 3)` is 6, plus 20 = `26`. Return values can be used in maths."
+  ],
+  "blanks": [
+   "return",
+   "room = area(4, 5)"
+  ],
+  "soloTask": "Write `is_even(n)` that returns `True` if n is even, else `False` (use `%`). Print `is_even(10)` and then `is_even(7)`.",
+  "soloAnswer": "def is_even(n):\n    return n % 2 == 0\n\nprint(is_even(10))\nprint(is_even(7))",
+  "hints": [
+   "A number is even when `n % 2` is 0.",
+   "`return n % 2 == 0` returns True or False directly. Expected: True then False."
+  ],
+  "mustUse": [
+   "def",
+   "return"
+  ]
+ },
+ {
+  "id": "py13",
+  "track": "python",
+  "title": "DICTIONARIES",
+  "xp": 20,
+  "learn": "A **dictionary** stores **key: value** pairs inside `{ }`, like a phone book. You look values up by key instead of by position. `d[key] = value` adds or changes a pair.",
+  "answer": "player = {\"name\": \"Zoe\", \"hp\": 100}\nprint(player[\"name\"])\nplayer[\"hp\"] -= 30\nplayer[\"level\"] = 2\nfor key, value in player.items():\n    print(f\"{key}: {value}\")",
+  "why": [
+   "Two pairs: key `\"name\"` maps to `\"Zoe\"`, key `\"hp\"` maps to 100.",
+   "Look up by key: `Zoe`.",
+   "Change a value: hp becomes 70.",
+   "A new key adds a new pair.",
+   "`.items()` gives each key and value together, so loop over both.",
+   "Prints `name: Zoe`, `hp: 70`, `level: 2`."
+  ],
+  "blanks": [
+   "\"name\": \"Zoe\"",
+   "[\"name\"]",
+   ".items()"
+  ],
+  "soloTask": "Make a dictionary `stock` with `\"apples\": 5` and `\"pears\": 2`. Add `\"plums\": 8`. Loop and print each line like `apples: 5`.",
+  "soloAnswer": "stock = {\"apples\": 5, \"pears\": 2}\nstock[\"plums\"] = 8\nfor k, v in stock.items():\n    print(f\"{k}: {v}\")",
+  "hints": [
+   "Add a pair with `stock[\"plums\"] = 8`.",
+   "`for k, v in stock.items():` then `print(f\"{k}: {v}\")`."
+  ],
+  "mustUse": [
+   ".items()",
+   "{"
+  ]
+ },
+ {
+  "id": "py14",
+  "track": "python",
+  "title": "STRING TOOLS",
+  "xp": 20,
+  "learn": "Strings have built-in tools called **methods**: `.lower()`, `.upper()`, `.strip()` (remove outside spaces), `.replace(a, b)`, `.split()` (cut into a list of words). `in` checks if text appears inside other text.",
+  "answer": "msg = \"  Free Prize WINNER  \"\nclean = msg.strip().lower()\nprint(clean)\nprint(\"prize\" in clean)\nwords = clean.split()\nprint(len(words))",
+  "why": [
+   "Messy text with spaces on both ends.",
+   "Chain methods: strip the spaces, THEN lowercase: `free prize winner`.",
+   "Shows the cleaned text.",
+   "`in` gives True or False: `True`.",
+   "`.split()` cuts on spaces giving `['free', 'prize', 'winner']`.",
+   "3 words."
+  ],
+  "blanks": [
+   ".strip()",
+   ".lower()",
+   "in clean",
+   ".split()"
+  ],
+  "soloTask": "Given `subject = \"URGENT: Claim Your Reward\"`, lowercase it, print it, then print whether `\"claim\"` is in it, then print how many words it has.",
+  "soloAnswer": "subject = \"URGENT: Claim Your Reward\"\nlow = subject.lower()\nprint(low)\nprint(\"claim\" in low)\nprint(len(low.split()))",
+  "hints": [
+   "Store `subject.lower()` in a new variable first.",
+   "Expected output: `urgent: claim your reward`, then True, then 4."
+  ],
+  "mustUse": [
+   ".lower()",
+   "in",
+   ".split()"
+  ]
+ },
+ {
+  "id": "py15",
+  "track": "python",
+  "title": "LIST COMPREHENSIONS",
+  "xp": 30,
+  "learn": "A **list comprehension** builds a new list in one line: `[expression for x in list if condition]`. It is a short form of the *loop + append* pattern. Intermediate Python uses it everywhere.",
+  "answer": "nums = [1, 2, 3, 4, 5, 6]\nevens = [n for n in nums if n % 2 == 0]\nsquares = [n * n for n in evens]\nprint(evens)\nprint(squares)",
+  "why": [
+   "Starting list.",
+   "Keep each `n` only if it is even: `[2, 4, 6]`. Read it as *n, for each n in nums, if n is even*.",
+   "Transform each item: `[4, 16, 36]`.",
+   "Prints `[2, 4, 6]`.",
+   "Prints `[4, 16, 36]`."
+  ],
+  "blanks": [
+   "for n in nums",
+   "if",
+   "n * n"
+  ],
+  "soloTask": "Given `words = [\"cat\", \"elephant\", \"dog\", \"giraffe\"]`, make a list of only the words longer than 3 letters, in UPPERCASE, using one list comprehension. Print it.",
+  "soloAnswer": "words = [\"cat\", \"elephant\", \"dog\", \"giraffe\"]\nbig = [w.upper() for w in words if len(w) > 3]\nprint(big)",
+  "hints": [
+   "Shape: `[ w.upper() for w in words if ... ]`.",
+   "The condition is `len(w) > 3`. Expected: ['ELEPHANT', 'GIRAFFE']."
+  ],
+  "mustUse": [
+   "for",
+   "if",
+   "["
+  ]
+ },
+ {
+  "id": "py16",
+  "track": "python",
+  "title": "HANDLING ERRORS",
+  "xp": 30,
+  "learn": "`try:` runs risky code. If it crashes, Python jumps to `except` instead of stopping the program. Name the error type you expect, for example `ValueError` when text cannot become a number.",
+  "answer": "entries = [\"12\", \"abc\", \"7\"]\nfor e in entries:\n    try:\n        print(int(e) * 2)\n    except ValueError:\n        print(f\"Skipped {e}\")",
+  "why": [
+   "Some entries are not numbers.",
+   "Loop over each entry.",
+   "Start the risky part.",
+   "`int(\"12\")` becomes 12, so 24 is printed. `int(\"abc\")` crashes...",
+   "...so Python jumps here instead of stopping.",
+   "Prints `Skipped abc`, then the loop carries on with 7."
+  ],
+  "blanks": [
+   "try:",
+   "except ValueError:"
+  ],
+  "soloTask": "Given `pairs = [(10, 2), (5, 0), (9, 3)]`, loop with `for a, b in pairs:` and print `a // b`. If dividing by zero (`ZeroDivisionError`), print `Cannot divide by zero` instead.",
+  "soloAnswer": "pairs = [(10, 2), (5, 0), (9, 3)]\nfor a, b in pairs:\n    try:\n        print(a // b)\n    except ZeroDivisionError:\n        print(\"Cannot divide by zero\")",
+  "hints": [
+   "Put the print of `a // b` inside `try:`.",
+   "`except ZeroDivisionError:` then the message. Expected: 5, Cannot divide by zero, 3."
+  ],
+  "mustUse": [
+   "try",
+   "except"
+  ]
+ }
+]
